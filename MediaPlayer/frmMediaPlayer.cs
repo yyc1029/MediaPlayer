@@ -11,12 +11,14 @@ namespace MediaPlayer
         {
             InitializeComponent();
 
+            // 關鍵設定：隱藏 WMP 預設的控制欄，完全使用自訂 UI
+            wmpVideo.uiMode = "none";
+
             // 初始化 Timer 設定
             uiTimer.Interval = 1000;
             uiTimer.Tick += UiTimer_Tick;
 
             // 初始音量設定
-            tkbVolume.Value = 50;
             wmpVideo.settings.volume = tkbVolume.Value;
         }
 
@@ -30,20 +32,18 @@ namespace MediaPlayer
             using (OpenFileDialog ofd = new OpenFileDialog())
             {
                 ofd.Filter = "影片檔案|*.mp4;*.avi;*.wmv;*.mkv|所有檔案|*.*";
-                ofd.Multiselect = true;
 
                 if (ofd.ShowDialog() == DialogResult.OK)
                 {
-                    
-
-                    // 自動播放第一個選取的檔案
-                    wmpVideo.URL = ofd.FileNames[0];
+                    // 播放選取的單一檔案
+                    wmpVideo.URL = ofd.FileName;
                     wmpVideo.Ctlcontrols.play();
                     uiTimer.Start();
 
                     btnPlay.Enabled = true;
                     btnPause.Enabled = true;
                     btnStop.Enabled = true;
+                    wmpVideo.Ctlcontrols.stop();
                 }
             }
         }
@@ -54,28 +54,31 @@ namespace MediaPlayer
 
         private void UiTimer_Tick(object sender, EventArgs e)
         {
+            // 只有在播放中才更新 UI
             if (wmpVideo.playState == WMPLib.WMPPlayState.wmppsPlaying)
             {
                 // 更新進度條
-                tkbProgress.Maximum = (int)wmpVideo.currentMedia.duration;
-                tkbProgress.Value = (int)wmpVideo.Ctlcontrols.currentPosition;
+                if (wmpVideo.currentMedia.duration > 0)
+                {
+                    tkbProgress.Maximum = (int)wmpVideo.currentMedia.duration;
+                    tkbProgress.Value = (int)wmpVideo.Ctlcontrols.currentPosition;
+                }
 
-                // 更新時間標籤
+                // 更新時間標籤 (格式: 00:00 / 00:00)
                 lblTime.Text = $"{wmpVideo.Ctlcontrols.currentPositionString} / {wmpVideo.currentMedia.durationString}";
             }
         }
 
         private void tkbProgress_Scroll(object sender, EventArgs e)
         {
-            // 拖動進度條跳轉影片
+            // 拖動進度條跳轉影片位置
             wmpVideo.Ctlcontrols.currentPosition = tkbProgress.Value;
         }
 
         private void tkbVolume_Scroll(object sender, EventArgs e)
         {
-            // 調整音量
+            // 調整音量 (0-100)
             wmpVideo.settings.volume = tkbVolume.Value;
         }
-
     }
 }
