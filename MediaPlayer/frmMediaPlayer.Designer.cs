@@ -2,15 +2,8 @@
 {
     partial class frmMediaPlayer
     {
-        /// <summary>
-        /// 設計工具所需的變數。
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// 清除任何使用中的資源。
-        /// </summary>
-        /// <param name="disposing">如果應該處置受控資源則為 true，否則為 false。</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,82 +15,114 @@
 
         #region Windows Form 設計工具產生的程式碼
 
-        /// <summary>
-        /// 此為設計工具支援所需的方法 - 請勿使用程式碼編輯器修改
-        /// 這個方法的內容。
-        /// </summary>
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMediaPlayer));
             this.palButton = new System.Windows.Forms.Panel();
-            this.btnBrowser = new System.Windows.Forms.Button();
-            this.btnPlay = new System.Windows.Forms.Button();
-            this.btnPause = new System.Windows.Forms.Button();
+            this.lblTime = new System.Windows.Forms.Label();
+            this.tkbVolume = new System.Windows.Forms.TrackBar();
+            this.tkbProgress = new System.Windows.Forms.TrackBar();
             this.btnStop = new System.Windows.Forms.Button();
+            this.btnPause = new System.Windows.Forms.Button();
+            this.btnPlay = new System.Windows.Forms.Button();
+            this.btnBrowser = new System.Windows.Forms.Button();
             this.wmpVideo = new AxWMPLib.AxWindowsMediaPlayer();
             this.palButton.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.tkbVolume)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tkbProgress)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wmpVideo)).BeginInit();
             this.SuspendLayout();
             // 
             // palButton
             // 
+            this.palButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(45)))), ((int)(((byte)(48)))));
+            this.palButton.Controls.Add(this.lblTime);
+            this.palButton.Controls.Add(this.tkbVolume);
+            this.palButton.Controls.Add(this.tkbProgress);
             this.palButton.Controls.Add(this.btnStop);
             this.palButton.Controls.Add(this.btnPause);
             this.palButton.Controls.Add(this.btnPlay);
             this.palButton.Controls.Add(this.btnBrowser);
             this.palButton.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.palButton.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.palButton.Location = new System.Drawing.Point(0, 617);
+            this.palButton.Location = new System.Drawing.Point(0, 560);
             this.palButton.Name = "palButton";
-            this.palButton.Size = new System.Drawing.Size(1236, 112);
+            this.palButton.Size = new System.Drawing.Size(1236, 169);
             this.palButton.TabIndex = 1;
             // 
-            // btnBrowser
+            // lblTime
             // 
-            this.btnBrowser.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.btnBrowser.Location = new System.Drawing.Point(22, 26);
-            this.btnBrowser.Name = "btnBrowser";
-            this.btnBrowser.Size = new System.Drawing.Size(173, 65);
-            this.btnBrowser.TabIndex = 0;
-            this.btnBrowser.Text = "瀏覽";
-            this.btnBrowser.UseVisualStyleBackColor = true;
-            this.btnBrowser.Click += new System.EventHandler(this.btnBrowser_Click);
+            this.lblTime.AutoSize = true;
+            this.lblTime.Font = new System.Drawing.Font("微軟正黑體", 10F);
+            this.lblTime.ForeColor = System.Drawing.Color.White;
+            this.lblTime.Location = new System.Drawing.Point(12, 60);
+            this.lblTime.Name = "lblTime";
+            this.lblTime.Size = new System.Drawing.Size(180, 34);
+            this.lblTime.TabIndex = 5;
+            this.lblTime.Text = "00:00 / 00:00";
             // 
-            // btnPlay
+            // tkbVolume
             // 
-            this.btnPlay.Enabled = false;
-            this.btnPlay.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.btnPlay.Location = new System.Drawing.Point(216, 26);
-            this.btnPlay.Name = "btnPlay";
-            this.btnPlay.Size = new System.Drawing.Size(173, 65);
-            this.btnPlay.TabIndex = 1;
-            this.btnPlay.Text = "播放";
-            this.btnPlay.UseVisualStyleBackColor = true;
-            this.btnPlay.Click += new System.EventHandler(this.btnPlay_Click);
+            this.tkbVolume.Location = new System.Drawing.Point(950, 85);
+            this.tkbVolume.Maximum = 100;
+            this.tkbVolume.Name = "tkbVolume";
+            this.tkbVolume.Size = new System.Drawing.Size(250, 90);
+            this.tkbVolume.TabIndex = 4;
+            this.tkbVolume.TickStyle = System.Windows.Forms.TickStyle.None;
+            this.tkbVolume.Scroll += new System.EventHandler(this.tkbVolume_Scroll);
             // 
-            // btnPause
+            // tkbProgress
             // 
-            this.btnPause.Enabled = false;
-            this.btnPause.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.btnPause.Location = new System.Drawing.Point(414, 26);
-            this.btnPause.Name = "btnPause";
-            this.btnPause.Size = new System.Drawing.Size(173, 65);
-            this.btnPause.TabIndex = 2;
-            this.btnPause.Text = "暫停";
-            this.btnPause.UseVisualStyleBackColor = true;
-            this.btnPause.Click += new System.EventHandler(this.btnPause_Click);
+            this.tkbProgress.Dock = System.Windows.Forms.DockStyle.Top;
+            this.tkbProgress.Location = new System.Drawing.Point(0, 0);
+            this.tkbProgress.Name = "tkbProgress";
+            this.tkbProgress.Size = new System.Drawing.Size(1236, 90);
+            this.tkbProgress.TabIndex = 0;
+            this.tkbProgress.TickStyle = System.Windows.Forms.TickStyle.None;
+            this.tkbProgress.Scroll += new System.EventHandler(this.tkbProgress_Scroll);
             // 
             // btnStop
             // 
-            this.btnStop.Enabled = false;
-            this.btnStop.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.btnStop.Location = new System.Drawing.Point(607, 26);
+            this.btnStop.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnStop.ForeColor = System.Drawing.Color.White;
+            this.btnStop.Location = new System.Drawing.Point(410, 100);
             this.btnStop.Name = "btnStop";
-            this.btnStop.Size = new System.Drawing.Size(173, 65);
+            this.btnStop.Size = new System.Drawing.Size(120, 50);
             this.btnStop.TabIndex = 3;
             this.btnStop.Text = "停止";
-            this.btnStop.UseVisualStyleBackColor = true;
             this.btnStop.Click += new System.EventHandler(this.btnStop_Click);
+            // 
+            // btnPause
+            // 
+            this.btnPause.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPause.ForeColor = System.Drawing.Color.White;
+            this.btnPause.Location = new System.Drawing.Point(280, 100);
+            this.btnPause.Name = "btnPause";
+            this.btnPause.Size = new System.Drawing.Size(120, 50);
+            this.btnPause.TabIndex = 2;
+            this.btnPause.Text = "暫停";
+            this.btnPause.Click += new System.EventHandler(this.btnPause_Click);
+            // 
+            // btnPlay
+            // 
+            this.btnPlay.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPlay.ForeColor = System.Drawing.Color.White;
+            this.btnPlay.Location = new System.Drawing.Point(150, 100);
+            this.btnPlay.Name = "btnPlay";
+            this.btnPlay.Size = new System.Drawing.Size(120, 50);
+            this.btnPlay.TabIndex = 1;
+            this.btnPlay.Text = "播放";
+            this.btnPlay.Click += new System.EventHandler(this.btnPlay_Click);
+            // 
+            // btnBrowser
+            // 
+            this.btnBrowser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBrowser.ForeColor = System.Drawing.Color.White;
+            this.btnBrowser.Location = new System.Drawing.Point(17, 100);
+            this.btnBrowser.Name = "btnBrowser";
+            this.btnBrowser.Size = new System.Drawing.Size(120, 50);
+            this.btnBrowser.TabIndex = 0;
+            this.btnBrowser.Text = "瀏覽";
+            this.btnBrowser.Click += new System.EventHandler(this.btnBrowser_Click);
             // 
             // wmpVideo
             // 
@@ -106,7 +131,7 @@
             this.wmpVideo.Location = new System.Drawing.Point(0, 0);
             this.wmpVideo.Name = "wmpVideo";
             this.wmpVideo.OcxState = ((System.Windows.Forms.AxHost.State)(resources.GetObject("wmpVideo.OcxState")));
-            this.wmpVideo.Size = new System.Drawing.Size(1236, 729);
+            this.wmpVideo.Size = new System.Drawing.Size(1236, 560);
             this.wmpVideo.TabIndex = 0;
             // 
             // frmMediaPlayer
@@ -114,13 +139,16 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(13F, 24F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1236, 729);
-            this.Controls.Add(this.palButton);
             this.Controls.Add(this.wmpVideo);
+            this.Controls.Add(this.palButton);
             this.Name = "frmMediaPlayer";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "多媒體播放器";
+            this.Text = "多媒體播放器 V2";
             this.Load += new System.EventHandler(this.frmMediaPlayer_Load);
             this.palButton.ResumeLayout(false);
+            this.palButton.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.tkbVolume)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tkbProgress)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wmpVideo)).EndInit();
             this.ResumeLayout(false);
 
@@ -134,6 +162,8 @@
         private System.Windows.Forms.Button btnPause;
         private System.Windows.Forms.Button btnPlay;
         private System.Windows.Forms.Button btnBrowser;
+        private System.Windows.Forms.TrackBar tkbProgress;
+        private System.Windows.Forms.TrackBar tkbVolume;
+        private System.Windows.Forms.Label lblTime;
     }
 }
-
